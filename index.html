@@ -86,10 +86,38 @@
            height: auto;
            margin: 5px 0 15px 20px;
         }
+
+       /* Data style matches with display */
+        .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    background-color: rgba(10, 20, 50, 0.85);
+    color: white;
+}
+
+.data-table th {
+    background-color: rgba(30, 90, 150, 0.9);
+    color: white;
+    padding: 12px;
+    border: 1px solid #8ecbff;
+}
+
+.data-table td {
+    padding: 12px;
+    border: 1px solid #8ecbff;
+    text-align: left;
+}
+
+.data-table tr:nth-child(even) {
+    background-color: rgba(50, 80, 120, 0.45);
+}
     </style>
 </head>
 
-<body>
+
+    
+    <body>
 
     <img src="WebBanner2026.png"
          alt="Banner"
@@ -300,6 +328,66 @@
         optimal manoeuvre strategies. 
     </p>
 
+    
+    <!-- Table of Data -->
+        
+<h2>Orbital Debris Statistics</h2>
+
+<p>
+The following data illustrates the growing population of
+orbital debris and the potential risks to satellites
+and other spacecraft.
+</p>
+
+<table class="data-table">
+    <tr>
+        <th>Measurement</th>
+        <th>Estimated Figure</th>
+        <th>Significance</th>
+    </tr>
+
+    <tr>
+        <td>Objects regularly tracked</td>
+        <td>47,520</td>
+        <td>Objects monitored in orbit</td>
+    </tr>
+
+    <tr>
+        <td>Objects larger than 10 cm</td>
+        <td>68,450</td>
+        <td>Modelled estimate, including active satellites</td>
+    </tr>
+
+    <tr>
+        <td>Debris between 1 and 10 cm</td>
+        <td>1.5 million</td>
+        <td>Fragments capable of damaging spacecraft</td>
+    </tr>
+
+    <tr>
+        <td>Debris between 1 mm and 1 cm</td>
+        <td>230 million</td>
+        <td>Smaller fragments that are difficult to track</td>
+    </tr>
+
+    <tr>
+        <td>Fragmentation events</td>
+        <td>660+</td>
+        <td>Events that have generated additional debris</td>
+    </tr>
+
+    <tr>
+        <td>Total mass in orbit</td>
+        <td>17,600+ tonnes</td>
+        <td>Estimated mass of objects in Earth orbit</td>
+    </tr>
+</table>
+
+<p class="table-source">
+    <strong>Source:</strong> European Space Agency,
+    Space Environment Statistics, updated 17 November 2026.
+</p>
+
 
 
 <!-- References -->
@@ -307,12 +395,28 @@
 <h3 id="References">References</h3>
 
 <p class="ex1">
-    ESA (2023) – 
-    <a href="https://www.esa.int/" target="_blank" rel="noopener noreferrer"> 
+
+    European Space Agency (2023) –
+    <a href="https://www.esa.int/"
+       target="_blank" rel="noopener noreferrer">
         Space Debris Mitigation
     </a>.
     <br><br>
 
+    European Space Agency (2025)
+    <a href="https://www.esa.int/da/articles/esa-space-environment-report-2025"
+       target="_blank" rel="noopener noreferrer">
+        ESA Space Environment Report 2025
+    </a>.
+    <br><br>  
+    
+    European Space Agency (2026)
+    <a href="https://sdup.esoc.esa.int/discosweb/statistics/"
+       target="_blank" rel="noopener noreferrer">
+        Space Environment Statistics
+    </a>.
+    <br><br>
+    
     Hoffpauir, D (2016)
     <a href="https://www.nasa.gov/centers-and-facilities/nesc/space-debris-understanding-the-risks-to-nasa-spacecraft/"
        target="_blank" rel="noopener noreferrer">
@@ -335,10 +439,24 @@
     <br><br>
 
     Lytvynov, M (2024)
-    <a href="https://universemagazine.com/en/anatomy-of-a-crash-why-satellites-and-rocket-stages-explode-in-space/?srsltid=AY6E9622DJf2oRDSeHV0kWanY8LKeIP5oPVhTOOYITQMlPm23VhjjyJm"
+    <a href="https://universemagazine.com/en/anatomy-of-a-crash-why-satellites-and-rocket-stages-explode-in-space/"
        target="_blank" rel="noopener noreferrer">
         Anatomy of a Crash: Why Satellites and Rocket Stages Explode in Space
     </a>, Universe Magazine.
+    <br><br>
+
+     NASA (n.d.)
+    <a href="https://www.nasa.gov/odpo/faqs/"
+       target="_blank" rel="noopener noreferrer">
+        Orbital Debris Frequently Asked Questions
+    </a>.
+    <br><br>
+
+    NASA (n.d.)
+    <a href="https://www.nasa.gov/odpo/radar-measurements/"
+       target="_blank" rel="noopener noreferrer">
+        Radar Measurements
+    </a>.
     <br><br>
 
     Wright, I (2026)
@@ -347,6 +465,7 @@
         Defending Against Kessler Syndrome with Space Armor
     </a>.
     <br><br>
+
 </p>
 
 
