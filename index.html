@@ -86,6 +86,31 @@
            height: auto;
            margin: 5px 0 15px 20px;
         }
+        .right-image {
+    float: right;
+    width: 350px;
+    max-width: 40%;
+    margin: 5px 0 15px 20px;
+}
+
+.right-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.right-image figcaption {
+    font-size: 12px;
+    color: white;
+    text-align: center;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+.right-image figcaption a {
+    color: #8ecbff;
+    text-decoration: underline;
+}
 
        /* Data style matches with display */
         .data-table {
@@ -285,9 +310,20 @@
 
 <p class="ex1">
 
-    <img src="clearspace-1_captures_vespa-scaled.webp"
-         alt="ClearSpace-1 capturing space debris"
-         class="right-image">
+          <figure class="right-image">
+              <img src="clearspace-1_captures_vespa-scaled.webp"
+         alt="ClearSpace-1 spacecraft capturing space debris">
+              <figcaption>
+                  Figure 1: Illustration of the ClearSpace-1 spacecraft
+                  capturing orbital debris.
+                  Source:
+                  <a href="https://clearspace.today/"
+                      target="_blank"
+                      rel="noopener noreferrer">
+                      ClearSpace
+                  </a>.
+              </figcaption>
+          </figure>
             
         As touched on from before, aerospace engineers have and are 
         developing several strategies to reduce the amount of space 
