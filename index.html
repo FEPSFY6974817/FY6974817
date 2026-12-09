@@ -196,7 +196,7 @@
 
     <h3 id="Abstract">Abstract</h3>
 
-    <p class="ex1" id="Abstract_InText">
+    <p class="ex wordcount-abstract">
         The Kessler syndrome, first described by Kessler and Cour-Palais
         in the late 1970s, describes a potential chain reaction between objects
         within the Earth's orbit that generate debris, increasing the
@@ -219,7 +219,7 @@
 
     <h3 id="Introduction">Introduction</h3>
 
-    <p class="ex1" id="Introduction_InText">
+    <p class="ex1 wordcount-analysis">
         When describing the Earth's orbit as increasingly important for
         modern technology including communication/navigation systems
         and more, it is important that we consider the degree of
@@ -234,7 +234,7 @@
         operating spacecrafts, but can aid scientists and engineers
         when designing spacecraft that can filter through these problems.
     </p>
-    <p class="Introduction_InText">
+    <p class="ex1 wordcount-analysis">
         Moreover, the potential consequences of this problem were
         explored by scientists Donald J. Kessler and Burton G. Cour-Palais, 
         who described how collisions between artificial satellites
@@ -250,7 +250,7 @@
 
     <h3 id="Analysis">How the Kessler Syndrome Develops</h3>
 
-    <p class="ex1" id="Analysis_InText">
+    <p class="ex1 wordcount-analysis">
         The Kessler syndrome develops when the population of objects
         in Earth's orbit becomes high enough to increase the likelihood
         of collisions between satellites and existing space debris.
@@ -259,7 +259,7 @@
         extremely high speeds which can hinder potential spacecraft
         launches or spacecraft already in Earth's orbit.
     </p>
-    <p class="ex1" id="Analysis_InText">
+    <p class="ex1 wordcount-analysis">
         According to Kessler and Cour-Palais (1978), this process
         could develop into a chain reaction, where collisions produce
         more and more debris, heightening the probability of further
@@ -268,7 +268,7 @@
         heavily populated orbital regions where atmospheric drag is
         insufficient to remove debris quickly.
     </p>
-    <p class="ex1" id="Analysis_InText">
+    <p class="ex1 wordcount-analysis">
         An important concern to raise is that this process could
         continue even if new satellites stopped being launched,
         as existing objects would still be capable of colliding.
@@ -278,7 +278,7 @@
 
     <h3>Why the Kessler Syndrome Matters to Aerospace Engineering</h3>
 
-    <p class="ex1" id="WhyItMatters_InText">
+    <p class="ex1 wordcount-importance">
         "Micrometeoroids and orbital debris (MMOD) are the number
         one risk for NASA's human spaceflight programs."
         – Daniel Hoffpauir on NASA (2016)
@@ -310,10 +310,8 @@
     <!--Engineering Solutions -->
     
     <h3 id="Engineering Solutions">Engineering Solutions</h3>
-
-    <p class="ex1" id="EngineeringSolutions_InText">
-
-          <figure class="right-image">
+    
+        <figure class="right-image">
               <img src="clearspace-1_captures_vespa-scaled.webp"
          alt="ClearSpace-1 spacecraft capturing space debris">
               <figcaption>
@@ -327,6 +325,8 @@
                   </a>
               </figcaption>
           </figure>
+            
+    <p class="ex1 wordcount-engineering">
             
         As touched on from before, aerospace engineers have and are 
         developing several strategies to reduce the amount of space 
@@ -641,54 +641,49 @@ getLastUpdatedTime();
 </button>
         
         <script>
-  // Function to calculate word count for a specified section
-  function displayWordCount(sectionId, outputId) {
+function countWords(selector) {
+    const paragraphs = document.querySelectorAll(selector);
 
-    const text = document.getElementById(sectionId).textContent;
+    let text = "";
 
-    const wordArray = text.trim().split(/\s+/);
+    paragraphs.forEach(function(paragraph) {
+        text += " " + paragraph.textContent;
+    });
 
-    const wordCount = text.trim() === "" ? 0 : wordArray.length;
+    const words = text.trim().match(/\S+/g);
 
-    if (outputId) {
-      document.getElementById(outputId).innerText =
-        `Word count: ${wordCount}`;
-    }
+    return words ? words.length : 0;
+}
 
-    return wordCount;
-  }
-
-  // Calculate and display total word count
-  function displayTotalWordCount() {
+function displayTotalWordCount() {
 
     const AbstractCount =
-      displayWordCount("Abstract_InText");
+        countWords(".wordcount-abstract");
 
     const IntroductionCount =
-      displayWordCount("Introduction_InText");
+        countWords(".wordcount-introduction");
 
     const AnalysisCount =
-      displayWordCount("Analysis_InText");
+        countWords(".wordcount-analysis");
 
     const ImportanceCount =
-      displayWordCount("WhyItMatters_InText");
+        countWords(".wordcount-importance");
 
     const EngineeringCount =
-      displayWordCount("EngineeringSolutions_InText");
+        countWords(".wordcount-engineering");
 
     const totalWordCount =
-      AbstractCount +
-      IntroductionCount +
-      AnalysisCount +
-      ImportanceCount +
-      EngineeringCount;
+        AbstractCount +
+        IntroductionCount +
+        AnalysisCount +
+        ImportanceCount +
+        EngineeringCount;
 
     document.getElementById("totalWordCount").innerText =
-      `Total word count: ${totalWordCount} words`;
-  }
+        "Total word count: " + totalWordCount + " words";
+}
 
-  // Run when the page loads
-  document.addEventListener("DOMContentLoaded", displayTotalWordCount);
+document.addEventListener("DOMContentLoaded", displayTotalWordCount);
 </script>
 
 
