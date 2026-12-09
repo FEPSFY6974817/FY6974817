@@ -219,7 +219,7 @@
 
     <h3 id="Introduction">Introduction</h3>
 
-    <p class="ex1" id="Introduction_InText">
+    <p class="ex1">
         When describing the Earth's orbit as increasingly important for
         modern technology including communication/navigation systems
         and more, it is important that we consider the degree of
@@ -249,7 +249,7 @@
 
     <h3 id="Analysis">How the Kessler Syndrome Develops</h3>
 
-    <p class="ex1" id="Analysis_InText">
+    <p class="ex1">
         The Kessler syndrome develops when the population of objects
         in Earth's orbit becomes high enough to increase the likelihood
         of collisions between satellites and existing space debris.
@@ -275,7 +275,7 @@
 
     <h3>Why the Kessler Syndrome Matters to Aerospace Engineering</h3>
 
-    <p class="ex1" id="WhyItMatters_InText">
+    <p class="ex1">
         "Micrometeoroids and orbital debris (MMOD) are the number
         one risk for NASA's human spaceflight programs."
         – Daniel Hoffpauir on NASA (2016)
@@ -308,7 +308,7 @@
     
     <h3 id="Engineering Solutions">Engineering Solutions</h3>
 
-    <p class="ex1" id="EngineeringSolutions_InText">
+    <p class="ex1">
 
           <figure class="right-image">
               <img src="clearspace-1_captures_vespa-scaled.webp"
@@ -620,7 +620,20 @@ getLastUpdatedTime();
 
 
 
+<!-- Abstract -->
+<p class="ex1" id="Abstract_InText">
 
+<!-- Introduction -->
+<p class="ex1" id="Introduction_InText">
+
+<!-- How the Kessler Syndrome Develops -->
+<p class="ex1" id="Analysis_InText">
+
+<!-- Why the Kessler Syndrome Matters -->
+<p class="ex1" id="WhyItMatters_InText">
+
+<!-- Engineering Solutions -->
+<p class="ex1" id="EngineeringSolutions_InText">
 
 
 
@@ -631,37 +644,75 @@ getLastUpdatedTime();
   <!-- ////////////////////////////// Word count function ////////////////////////////// -->
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
 <!-- Placeholder for total word count -->
-<p id="totalWordCount"></p>
-<hr>
+
 <script>
-  // Function to calculate and display word count for a specified section
+  // Function to calculate word count for a specified section
   function displayWordCount(sectionId, outputId) {
+
     // Get the text content from the specified section
     const text = document.getElementById(sectionId).textContent;
-    // Split text into words based on spaces and filter out any empty strings
+
+    // Split text into words
     const wordArray = text.trim().split(/\s+/);
+
     // Count the words
-    const wordCount = wordArray.length;
-    // Return the word count for summing purposes
+    const wordCount = text.trim() === "" ? 0 : wordArray.length;
+
+    // Display individual word count
+    if (outputId) {
+      document.getElementById(outputId).innerText =
+        `Word count: ${wordCount}`;
+    }
+
+    // Return word count for summing purposes
     return wordCount;
   }
-  // Function to calculate and display total word count from selected sections
+
+  // Calculate and display total word count
   function displayTotalWordCount() {
-    // Calculate word count for each section and accumulate the total
-    const IntroductionCount = displayWordCount("Introduction_InText");
-    const AnalysisCount = displayWordCount("Analysis_InText");
-    // Calculate the sum of all selected sections
-    const totalWordCount = IntroductionCount + AnalysisCount;
-    // Display the total word count
-    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+
+    // Calculate word count for each section
+    const AbstractCount =
+      displayWordCount("Abstract_InText", "abstractWordCount");
+
+    const IntroductionCount =
+      displayWordCount("Introduction_InText");
+
+    const AnalysisCount =
+      displayWordCount("Analysis_InText");
+
+    const ImportanceCount =
+      displayWordCount("WhyItMatters_InText", "importanceWordCount");
+
+    const EngineeringCount =
+      displayWordCount("EngineeringSolutions_InText", "engineeringWordCount");
+
+    // Calculate total
+    const totalWordCount =
+      AbstractCount +
+      IntroductionCount +
+      AnalysisCount +
+      ImportanceCount +
+      EngineeringCount;
+
+    // Display total word count
+    document.getElementById("totalWordCount").innerText =
+      `Total word count: ${totalWordCount}`;
   }
-  // Run the function for specific sections and display total count when the page loads
+
+  // Run function when page loads
   window.onload = displayTotalWordCount;
+
 </script>
+
 
     </div>
 </body>
 </html>
+
+
+
+
 
 <!--
 <p id="totalWordCount"></p>
@@ -691,12 +742,6 @@ getLastUpdatedTime();
   // Run the function for specific sections and display total count when the page loads
   window.onload = displayTotalWordCount;
 </script> 
--->
-
-
-
-
-
 
 
   
