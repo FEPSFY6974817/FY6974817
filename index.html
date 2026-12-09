@@ -321,7 +321,7 @@
                       target="_blank"
                       rel="noopener noreferrer">
                       ClearSpace
-                  </a>.
+                  </a>
               </figcaption>
           </figure>
             
@@ -624,7 +624,20 @@ getLastUpdatedTime();
   <!-- ////////////////////////////// Word count function ////////////////////////////// -->
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
 <!-- Placeholder for total word count -->
-<script>
+<button id="totalWordCount" type="button"
+        style="display: block;
+               margin: 15px auto;
+               padding: 12px 25px;
+               background-color: #1e5a96;
+               color: white;
+               border: 2px solid #8ecbff;
+               border-radius: 8px;
+               font-size: 16px;
+               font-weight: bold;">
+    Calculating word count...
+</button>
+        
+        <script>
   // Function to calculate word count for a specified section
   function displayWordCount(sectionId, outputId) {
 
